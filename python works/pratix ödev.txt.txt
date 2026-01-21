@@ -1,0 +1,89 @@
+import random
+def game_exe():    
+    player_health = 100
+    player_attack = 10
+    player_gold = 50
+    player_score = 0
+    GOAL_SCORE = 50
+    n_sword = 1
+    n_health_potion = 1
+    n_great_sword = 0
+    n_iron_shield = 0
+    print("Welcome to the **Maze of Trials**! You must reach a score of 50 to escape.")
+    while player_health > 0 and player_score < GOAL_SCORE:
+        effective_attack = player_attack + (n_great_sword * 5)
+ 
+        print("**Current Status:**")
+        print(f"HP: {player_health} | Attack: {effective_attack} | Gold: {player_gold} | Score: {player_score}/{GOAL_SCORE}")
+        print(f"Inventory: Swords({n_sword}), Potions({n_health_potion}), Shields({n_iron_shield})")
+        print("---")
+        action = input("What do you want to do? **[M]ove** | **[I]nventory** | **[S]hop**: ").upper()
+        if action == 'M':
++           direction = input("Which direction will you move? [L/R/U/D]: ").upper()
++           if direction in ('L', 'R', 'U', 'D'):
++               player_score += 1
++               events = ['Monster', 'Treasure', 'Trap', 'Empty', 'Shopkeeper']
++               weights = [random.normalvariate(0,1),random.normalvariate(0,1) ,random.normalvariate(0,1) ,random.normalvariate(0,1) ,random.normalvariate(0,1) ]
++               encounter = random.choices(events, weights, k=1)[0]
++ 
++               if encounter == 'Monster':
++                   print("Monster encountered!") # Placeholder
++               elif encounter == 'Treasure':
++                   print("Treasure found!") # Placeholder
++               elif encounter == 'Trap':
++                   print("A trap!") # Placeholder
++               elif encounter == 'Shopkeeper':
++                   print("Shopkeeper found!") # Placeholder
++               else:
++                   print("The path is empty.")
+        elif action == 'S':
+        +      print(f"--- **Shop** (Your Gold: {player_gold}) ---")
+        +            print("**[P]** Health Potion (15 Gold)")
+        +            print("**[I]** Iron Shield (30 Gold)")
+        +            print("**[G]** Great Sword (50 Gold)")
+        +            print("**[T]** Standard Sword (10 Gold)")
+        +            print("**[E]** Exit Shop")
+        +             
+        +            buy_choice = input("What would you like to buy? ").upper()
+        +             
+        +            if buy_choice == 'P':
+        +                price = 15
+        +                item_name = "Health Potion"
+        +                if player_gold >= price:
+        +                    player_gold -= price
+        +                    n_health_potion += 1
+        +                    print(f"💰 You bought a **{item_name}** for {price} Gold.")
+        +                else:
+        +                    print("You do not have enough gold.")
+        +             elif buy_choice == 'I':
+        +                 price = 30
+        +                 item_name = "Iron Shield"
+        +                 if player_gold >= price:
+        +                     player_gold -= price
+        +                     n_iron_shield += 1
+        +                     print(f"💰 You bought an **{item_name}** for {price} Gold.")
+        +                 else:
+        +                     print("You do not have enough gold.")
+        +             elif buy_choice == 'G':
+        +                 price = 50
+        +                 item_name = "Great Sword"
+        +                 if player_gold >= price:
+        +                     player_gold -= price
+        +                     n_great_sword += 1
+        +                     print(f"💰 You bought a **{item_name}** for {price} Gold.")
+        +                 else:
+        +                     print("You do not have enough gold.")
+        +             elif buy_choice == 'T':
+        +                 price = 10
+        +                 item_name = "Standard Sword"
+        +                 if player_gold >= price:
+        +                     player_gold -= price
+        +                     n_sword += 1
+        +                     print(f"💰 You bought a **{item_name}** for {price} Gold.")
+        +                 else:
+        +                     print("You do not have enough gold.")
+        +             elif buy_choice == 'E':
+        +                 print("Exiting shop.")
+        +             else:
+        +                 print("Invalid choice.")        
+game_exe        
